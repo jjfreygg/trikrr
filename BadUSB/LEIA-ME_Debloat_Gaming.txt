@@ -1,0 +1,76 @@
+WINDOWS GAMING DEBLOAT - Bad USB (Flipper Zero)
+=================================================
+
+ARQUIVOS
+---------
+- Debloat_Gaming_BadUSB.txt : script DuckyScript para o Flipper Zero
+- debloat_gaming.ps1        : script PowerShell do debloat + otimizacao para jogos
+                                (hospedado no GitHub em
+                                https://raw.githubusercontent.com/jjfreygg/trikrr/main/debloat_gaming.ps1)
+
+COMO USAR
+----------
+1. Copie o arquivo Debloat_Gaming_BadUSB.txt para o SD do Flipper em: /ext/badusb/
+2. No Flipper, ajuste o layout do teclado do Bad USB para o mesmo do Windows de destino:
+   Settings > Bad Keyboard > Layout  (normalmente en-US)
+3. Conecte o Flipper no Windows pela USB.
+4. No Flipper: Apps > Tools > Bad USB > Debloat_Gaming_BadUSB.txt
+5. Aperte o botao OK do Flipper.
+   - O script abre o Executar (Win + R), digita o comando PowerShell e da Enter;
+   - Quando o UAC perguntar "Deseja permitir...", o Bad USB confirma "Sim"
+     (ESQUERDA + ENTER, com duas tentativas e tempos folgados);
+   - O PowerShell Administrador mostra a arte do Gh0stz e executa o debloat_gaming.ps1.
+
+O QUE O SCRIPT FAZ
+--------------------
+1) Telemetria / privacidade / anuncios
+   - AllowTelemetry = 0, sem ID de anuncios, sem sugestoes/anuncios da Store,
+     sem apps instalados silenciosamente, sem historico de atividades, sem Bing no menu Iniciar,
+     modo "avancado" de apps em segundo plano desativado, notificacoes de feedback desativadas.
+2) Remocao de bloatware (apps pre-instalados)
+   - Bing News/Weather, Get Help/Get Started, Office Hub, Solitaire, Mixed Reality Portal,
+     People, Skype, Alarms, Feedback Hub, Maps, Your Phone, Zune Music/Video, Xbox App e
+     overlays (Game Bar), Cortana, Wallet, OneConnect, Print3D, Clipchamp, Teams, Spotify,
+     Disney+, WhatsApp Desktop.
+   - Remove tambem os pacotes provisionados (para nao voltarem para novos usuarios).
+3) Servicos e tarefas agendadas
+   - Servicos desativados: DiagTrack, dmwappushservice, MapsBroker, RetailDemo, PcaSvc,
+     WMPNetworkSvc, WerSvc, Fax.
+   - Tarefas agendadas de telemetria/compatibilidade/feedback desativadas
+     (Microsoft Compatibility Appraiser, ProgramDataUpdater, StartupAppTask, PcaPatchDbTask,
+     Autochk Proxy, CEIP Consolidator/UsbCeip/KernelCeipTask, DiskDiagnosticDataCollector,
+     Siuf DmClient/DmClientOnScenarioDownload, WinSAT).
+4) Desempenho para jogos
+   - Plano de energia "Ultimate Performance" (fallback: "Alto desempenho").
+   - Game Mode ligado.
+   - Game DVR / gravacao em segundo plano desligados.
+   - Otimizacoes de tela cheia desativadas (menos latencia).
+   - Agendamento de GPU acelerado por hardware (HAGS / HwSchMode = 2) - requer reiniciar.
+   - Aceleracao do mouse desligada (precisao do ponteiro).
+   - Efeitos visuais no minimo (sem transparencia/animacoes).
+   - Algoritmo de Nagle desativado em todas as interfaces de rede (menos latencia).
+   - Delivery Optimization configurado.
+5) Interface
+   - Sugestoes/recomendacoes do menu Iniciar desativadas, notificacoes de sincronizacao
+     desativadas, Widgets da barra de tarefas desligados (Windows 11),
+     atraso de inicializacao dos programas zerado.
+6) Limpeza
+   - Limpa %TEMP% e C:\Windows\Temp, limpa cache DNS.
+   - Ao final mostra uma caixa de mensagem pedindo para reiniciar o Windows.
+
+LOG
+---
+- Log detalhado no PC: %LOCALAPPDATA%\Trikker\Windows_Gaming_Debloat.log
+
+CUIDADOS / OBSERVACOES
+------------------------
+- Recomendado criar um ponto de restauracao antes (o script nao faz isso).
+- O script NAO desativa o Windows Defender nem o Windows Update.
+- Algumas alteracoes (HAGS, plano de energia, efeitos visuais) so valem apos reiniciar o Windows.
+- A remocao de apps da Store e permanente (podem ser reinstalados pela Microsoft Store).
+- O UAC precisa ser confirmado "Sim" e a conta do Windows precisa ser Administrador;
+  se o UAC pedir senha de administrador, o Bad USB nao consegue digitar a senha.
+- Se o PC for muito lento e o UAC demorar mais que 5 s para aparecer, aumente o primeiro
+  DELAY 5000 do Debloat_Gaming_BadUSB.txt.
+- O Windows Defender/SmartScreen pode avisar sobre o comando baixado da internet
+  (comportamento normal de qualquer Bad USB).

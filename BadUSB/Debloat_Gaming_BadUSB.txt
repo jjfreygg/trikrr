@@ -1,0 +1,53 @@
+REM ==========================================================================
+REM  Windows Gaming Debloat - Bad USB (Flipper Zero)
+REM  by gh0stz
+REM
+REM  O que faz (no Windows conectado):
+REM   1) Abre o Executar (Win + R) e inicia o PowerShell
+REM   2) Solicita elevacao (UAC: "Sim" / "Nao") e o Bad USB confirma "Sim"
+REM   3) O PowerShell (Administrador) baixa e executa o debloat_gaming.ps1:
+REM        https://raw.githubusercontent.com/jjfreygg/trikrr/main/debloat_gaming.ps1
+REM   4) Desativa telemetria/anuncios, remove bloatware, desativa servicos e
+REM      tarefas inuteis, aplica ajustes de desempenho para jogos e limpa o TEMP
+REM   5) Ao final mostra uma mensagem pedindo para reiniciar o Windows
+REM
+REM  Preparacao:
+REM   - Flipper: Settings > Bad Keyboard > Layout = mesmo layout do Windows
+REM     (padrao en-US; importante para os caracteres " : / - | )
+REM   - A conta do Windows precisa ser Administrador (o UAC pede confirmacao)
+REM   - Copie este arquivo para o SD do Flipper em: /ext/badusb/
+REM   - Log no PC: %LOCALAPPDATA%\Trikker\Windows_Gaming_Debloat.log
+REM ==========================================================================
+
+REM Espera o Flipper ser reconhecido pelo Windows
+DELAY 2500
+
+REM So comeca quando voce apertar o botao OK do Flipper
+WAIT_FOR_BUTTON_PRESS
+
+REM Abre o Executar (Win + R)
+GUI r
+DELAY 1500
+
+REM Inicia o PowerShell normal, que se reabre como Administrador (UAC)
+REM (o comando tem ~165 caracteres, dentro do limite do Executar)
+STRING powershell -C "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile -Command irm https://raw.githubusercontent.com/jjfreygg/trikrr/main/debloat_gaming.ps1|iex'"
+DELAY 800
+ENTER
+
+REM Espera a janela do UAC aparecer ("Deseja permitir..." com botoes Sim / Nao)
+DELAY 5000
+
+REM Escolhe o botao da esquerda (Sim) e confirma
+LEFT
+DELAY 400
+ENTER
+
+REM Reforco: se o UAC demorou para aparecer, confirma o botao padrao (Sim) de novo
+DELAY 3000
+LEFT
+DELAY 400
+ENTER
+
+REM Espera o PowerShell Administrador abrir, baixar e executar o script
+DELAY 8000
