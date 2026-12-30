@@ -34,12 +34,16 @@ COMO USAR NO FLIPPER ZERO
 
 OBSERVACOES IMPORTANTES
 -------------------------
-- A conta do Windows precisa ser Administrador: o UAC vai aparecer e o script
-  tenta confirmar "Sim" com ALT + Y e depois ESQUERDA + ENTER.
+- A conta do Windows precisa ser Administrador: quando o PowerShell pedir elevacao,
+  aparece a janela do UAC ("Deseja permitir..." com os botoes Sim / Nao).
+  O botao "Sim" (Sim/Yes) e o botao da esquerda e o padrao, entao o Bad USB
+  pressiona ESQUERDA + ENTER para confirmar "Sim".
+  O script faz isso duas vezes, com 5 s de espera antes da primeira tentativa e
+  mais 3 s antes da segunda (caso o UAC demore para aparecer em PCs lentos).
   Se o UAC pedir senha de administrador, o script nao consegue digitar a senha.
 - Os tempos (DELAY) sao propositalmente generosos para evitar falhas em PCs lentos.
-  Se ainda assim o UAC demorar mais que ~4,5 s para aparecer, aumente o DELAY
-  antes de "ALT y" no Trikker_BadUSB.txt.
+  Se ainda assim o UAC demorar mais que ~5 s para aparecer, aumente o DELAY
+  antes do primeiro "LEFT" no Trikker_BadUSB.txt.
 - O Windows Defender / SmartScreen pode avisar ao executar um comando baixado da
   internet (comportamento normal de qualquer Bad USB).
 - O sistema pode pedir permissao do Firewall do Windows ao abrir o Trikker pela
