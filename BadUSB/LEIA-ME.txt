@@ -1,0 +1,49 @@
+TR1KKEr$ - Bad USB (Flipper Zero)
+=====================================
+
+ARQUIVOS
+---------
+- Trikker_BadUSB.txt : script DuckyScript para o Flipper Zero
+- install.ps1        : instalador PowerShell (hospedado no GitHub em
+                         https://raw.githubusercontent.com/jjfreygg/trikrr/main/install.ps1)
+
+O QUE O BAD USB FAZ
+---------------------
+1. Voce conecta o Flipper no Windows e aperta o botao OK (WAIT_FOR_BUTTON_PRESS).
+2. Ele abre o Executar (Win + R) e digita um comando do PowerShell.
+3. O PowerShell pede elevacao (UAC) e o script confirma o "Sim" automaticamente.
+4. O PowerShell Administrador baixa o arquivo:
+     https://raw.githubusercontent.com/jjfreygg/trikrr/main/Trikker_Windows.zip
+5. Extrai/instala o app em:   %LOCALAPPDATA%\Trikker
+6. Salva o ZIP em:            Documentos\Trikker_Windows.zip
+7. Copia a licenca para:      %APPDATA%\Bluebits\Trikker\Trikker.V1.License.triklic
+8. Abre o aplicativo:         %LOCALAPPDATA%\Trikker\Bluebits.Trikker.exe
+   (iniciado via Explorer para rodar com o usuario normal, sem herdar o Administrador)
+9. Grava o log em:            %TEMP%\trikker_install.log
+
+COMO USAR NO FLIPPER ZERO
+---------------------------
+1. Copie o arquivo Trikker_BadUSB.txt para o SD do Flipper em: /ext/badusb/
+2. No Flipper, ajuste o layout do teclado:
+   Settings > Bad Keyboard > Layout
+   Escolha o mesmo layout do Windows de destino (normalmente en-US).
+   Isso importa porque o comando tem os caracteres: " : / . - |
+3. Conecte o Flipper no Windows pela USB.
+4. Acesse no Flipper: Apps > Tools > Bad USB > Trikker_BadUSB.txt
+5. Aperte o botao OK do Flipper para comecar.
+
+OBSERVACOES IMPORTANTES
+-------------------------
+- A conta do Windows precisa ser Administrador: o UAC vai aparecer e o script
+  tenta confirmar "Sim" com ALT + Y e depois ESQUERDA + ENTER.
+  Se o UAC pedir senha de administrador, o script nao consegue digitar a senha.
+- Os tempos (DELAY) sao propositalmente generosos para evitar falhas em PCs lentos.
+  Se ainda assim o UAC demorar mais que ~4,5 s para aparecer, aumente o DELAY
+  antes de "ALT y" no Trikker_BadUSB.txt.
+- O Windows Defender / SmartScreen pode avisar ao executar um comando baixado da
+  internet (comportamento normal de qualquer Bad USB).
+- O sistema pode pedir permissao do Firewall do Windows ao abrir o Trikker pela
+  primeira vez: permita (ou clique em cancelar, pois o app voce pode usar offline).
+- Se quiser conferir ou reinstalar manualmente no Windows, rode no PowerShell:
+    irm https://raw.githubusercontent.com/jjfreygg/trikrr/main/install.ps1 | iex
+- O log detalhado fica em: %TEMP%\trikker_install.log

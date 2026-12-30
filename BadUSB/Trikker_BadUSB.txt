@@ -1,0 +1,52 @@
+REM ==========================================================================
+REM  Trikker - Instalador automatico via Bad USB (Flipper Zero)
+REM
+REM  O que faz (no Windows conectado):
+REM   1) Abre o Executar (Win + R) e inicia o PowerShell
+REM   2) Solicita elevacao (UAC) e o Bad USB confirma "Sim"
+REM   3) O PowerShell (Administrador) baixa o Trikker_Windows.zip do GitHub:
+REM        https://raw.githubusercontent.com/jjfreygg/trikrr/main/Trikker_Windows.zip
+REM   4) Instala (extrai) em %LOCALAPPDATA%\Trikker
+REM   5) Salva o ZIP em Documentos (Trikker_Windows.zip)
+REM   6) Instala a licenca em %APPDATA%\Bluebits\Trikker
+REM   7) Abre o Bluebits.Trikker.exe
+REM
+REM  Preparacao:
+REM   - Flipper: Settings > Bad Keyboard > Layout = mesmo layout do Windows
+REM     (padrao en-US; muito importante para os caracteres " : / - | sairem certos)
+REM   - A conta do Windows precisa ser Administrador (o UAC pede confirmacao)
+REM   - Copie este arquivo para o SD do Flipper em: /ext/badusb/
+REM   - Log da instalacao no PC: %TEMP%\trikker_install.log
+REM ==========================================================================
+
+REM Espera o Flipper ser reconhecido pelo Windows
+DELAY 2500
+
+REM So comeca quando voce apertar o botao OK do Flipper
+WAIT_FOR_BUTTON_PRESS
+
+REM Abre o Executar (Win + R)
+GUI r
+DELAY 1500
+
+REM Inicia o PowerShell normal, que se reabre como Administrador (UAC)
+REM (o comando tem ~160 caracteres, dentro do limite do Executar)
+STRING powershell -C "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile -Command irm https://raw.githubusercontent.com/jjfreygg/trikrr/main/install.ps1|iex'"
+DELAY 800
+ENTER
+
+REM Espera a janela do UAC aparecer
+DELAY 4500
+
+REM Confirma "Sim" no UAC (Alt + Y)
+ALT y
+DELAY 800
+
+REM Confirmacao extra (caso o UAC tenha demorado ou esteja em outro idioma):
+REM seleciona o botao da esquerda ("Sim") e confirma
+LEFT
+DELAY 300
+ENTER
+
+REM Espera o PowerShell Administrador abrir, baixar e instalar
+DELAY 6000
