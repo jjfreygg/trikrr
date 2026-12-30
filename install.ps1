@@ -29,6 +29,18 @@ function Write-Log([string]$msg) {
 }
 
 try {
+    # Banner com a arte "Gh0stz" (a mesma da aba Extra do Trikker).
+    # A arte vai em Base64 (UTF-8) para o arquivo continuar 100% ASCII e
+    # funcionar igual no Windows PowerShell 5.1 e no PowerShell 7.
+    try {
+        $ArtBase64 = 'ICDiloTilojilojilojiloggIOKWiOKWiOKWkSDilojiloggIOKWkuKWiOKWiOKWiOKWiOKWiCAgICDilojilojilojilojilojilogg4paE4paE4paE4paI4paI4paI4paI4paI4paT4paS4paI4paI4paI4paI4paI4paI4paI4paSCiDilojilojilpIg4paA4paI4paS4paT4paI4paI4paRIOKWiOKWiOKWkuKWkuKWiOKWiOKWkiAg4paI4paI4paS4paS4paI4paIICAgIOKWkiDilpMgIOKWiOKWiOKWkiDilpPilpLilpIg4paSIOKWkiDiloTiloDilpEK4paS4paI4paI4paR4paE4paE4paE4paR4paS4paI4paI4paA4paA4paI4paI4paR4paS4paI4paI4paRICDilojilojilpLilpEg4paT4paI4paI4paEICAg4paSIOKWk+KWiOKWiOKWkSDilpLilpHilpEg4paSIOKWhOKWgOKWkuKWkSAK4paR4paT4paIICDilojilojilpPilpHilpPilogg4paR4paI4paIIOKWkuKWiOKWiCAgIOKWiOKWiOKWkSAg4paSICAg4paI4paI4paS4paRIOKWk+KWiOKWiOKWkyDilpEgICDiloTiloDilpIgICDilpEK4paR4paS4paT4paI4paI4paI4paA4paS4paR4paT4paI4paS4paR4paI4paI4paT4paRIOKWiOKWiOKWiOKWiOKWk+KWkuKWkeKWkuKWiOKWiOKWiOKWiOKWiOKWiOKWkuKWkiAg4paS4paI4paI4paSIOKWkSDilpLilojilojilojilojilojilojilojilpIKIOKWkeKWkiAgIOKWkiAg4paSIOKWkeKWkeKWkuKWkeKWkuKWkSDilpLilpHilpLilpHilpLilpEg4paSIOKWkuKWk+KWkiDilpIg4paRICDilpIg4paR4paRICAg4paR4paS4paSIOKWk+KWkeKWkuKWkeKWkgogIOKWkSAgIOKWkSAg4paSIOKWkeKWkuKWkSDilpEgIOKWkSDilpIg4paS4paRIOKWkSDilpHilpIgIOKWkSDilpEgICAg4paRICAgIOKWkeKWkeKWkiDilpIg4paRIOKWkgrilpEg4paRICAg4paRICDilpEgIOKWkeKWkSDilpHilpEg4paRIOKWkSDilpIgIOKWkSAg4paRICDilpEgICAg4paRICAgICAg4paRIOKWkSDilpEg4paRIOKWkQogICAgICDilpEgIOKWkSAg4paRICDilpEgICAg4paRIOKWkSAgICAgICAg4paRICAgICAgICAgICAgIOKWkSDilpEgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICDilpEg'
+        $ArtText = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($ArtBase64))
+        Write-Host ''
+        Write-Host $ArtText -ForegroundColor Cyan
+        Write-Host '   by gh0stz' -ForegroundColor Gray
+        Write-Host ''
+    } catch { }
+
     Write-Log '=== Trikker install start ==='
     Write-Log ("Elevado (Administrador): " + ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
 

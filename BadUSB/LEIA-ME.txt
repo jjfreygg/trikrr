@@ -12,7 +12,7 @@ O QUE O BAD USB FAZ
 1. Voce conecta o Flipper no Windows e aperta o botao OK (WAIT_FOR_BUTTON_PRESS).
 2. Ele abre o Executar (Win + R) e digita um comando do PowerShell.
 3. O PowerShell pede elevacao (UAC) e o script confirma o "Sim" automaticamente.
-4. O PowerShell Administrador baixa o arquivo:
+4. O PowerShell Administrador mostra a arte "Gh0stz" e baixa o arquivo:
      https://raw.githubusercontent.com/jjfreygg/trikrr/main/Trikker_Windows.zip
 5. Extrai/instala o app em:   %LOCALAPPDATA%\Trikker
 6. Salva o ZIP em:            Documentos\Trikker_Windows.zip
